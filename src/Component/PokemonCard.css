@@ -1,0 +1,211 @@
+/* CARD BASE */
+.card {
+  background: linear-gradient(180deg, #1e293b, #020617);
+  border-radius: 28px;
+  padding: 20px;
+  text-align: center;
+  color: white;
+  position: relative;
+}
+.type {
+  font-size: 22px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 6px 18px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.15);
+  display: inline-block;
+  margin-top: 10px;
+}
+
+
+/* IMAGE */
+.image-box {
+  position: relative;
+  margin: 20px auto;
+  width: fit-content;
+}
+
+/* COMMON IMAGE STYLE */
+.image-box img {
+  width: 200px;
+  z-index: 2;
+  position: relative;
+}
+
+/* 🔥 FIRE */
+.fire .image-box::before {
+  content: "";
+  position: absolute;
+  inset: -25px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 80, 0, 0.7),
+    rgba(255, 0, 0, 0.3),
+    transparent 200%
+  );
+  filter: blur(18px);
+  animation: fireGlow 2.5s infinite alternate;
+  z-index: 1;
+}
+
+@keyframes fireGlow {
+  from {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+/* 🌊 WATER */
+.water .image-box::before {
+  content: "";
+  position: absolute;
+  inset: -25px;
+  background: radial-gradient(
+    circle,
+    rgba(0, 170, 255, 0.7),
+    rgba(0, 90, 255, 0.3),
+    transparent 200%
+  );
+  filter: blur(20px);
+  animation: waterSpin 3s infinite linear;
+  z-index: 1;
+}
+
+@keyframes waterSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ⚡ ELECTRIC */
+.electric .image-box::before {
+  content: "";
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 230, 0, 0.8),
+    rgba(255, 200, 0, 0.3),
+    transparent 200%
+  );
+  filter: blur(12px);
+  animation: electricPulse 1.2s infinite;
+  z-index: 1;
+}
+
+@keyframes electricPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+/* 🌿 GRASS */
+.grass .image-box::before {
+  content: "";
+  position: absolute;
+  inset: -22px;
+  background: radial-gradient(
+    circle,
+    rgba(34, 197, 94, 0.7),
+    rgba(22, 163, 74, 0.3),
+    transparent 200%
+  );
+  filter: blur(18px);
+  animation: grassBreathe 2.5s infinite ease-in-out;
+  z-index: 1;
+}
+
+@keyframes grassBreathe {
+  0% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.7; }
+}
+/* 🐞 BUG */
+.bug .image-box::before {
+  content: "";
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(
+    circle,
+    rgba(163, 230, 53, 0.6),
+    rgba(101, 163, 13, 0.3),
+    transparent 200%
+  );
+  filter: blur(14px);
+  animation: bugBuzz 0.8s infinite alternate;
+  z-index: 1;
+}
+
+@keyframes bugBuzz {
+  from { transform: translateX(-2px) scale(1); }
+  to   { transform: translateX(2px) scale(1.05); }
+}
+/* ⚪ NORMAL */
+.normal .image-box::before {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.35),
+    rgba(255, 255, 255, 0.15),
+    transparent 200%
+  );
+  filter: blur(12px);
+  animation: normalPulse 3s infinite ease-in-out;
+  z-index: 1;
+}
+
+@keyframes normalPulse {
+  0% { transform: scale(0.95); opacity: 0.6; }
+  50% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(0.95); opacity: 0.6; }
+}
+/* 🟤 GROUND */
+.ground .image-box::before {
+  content: "";
+  position: absolute;
+  inset: -24px;
+  background: radial-gradient(
+    circle,
+    rgba(181, 101, 29, 0.7),
+    rgba(120, 53, 15, 0.35),
+    transparent 200%
+  );
+  filter: blur(18px);
+  animation: groundShake 1.6s infinite ease-in-out;
+  z-index: 1;
+}
+
+@keyframes groundShake {
+  0%   { transform: translateY(0) scale(1); }
+  25%  { transform: translateY(1px) scale(1.03); }
+  50%  { transform: translateY(-1px) scale(1.05); }
+  75%  { transform: translateY(1px) scale(1.03); }
+  100% { transform: translateY(0) scale(1); }
+}
+/* 🟣 POISON */
+.poison .image-box::before {
+  content: "";
+  position: absolute;
+  inset: -22px;
+  background: radial-gradient(
+    circle,
+    rgba(168, 85, 247, 0.7),
+    rgba(126, 34, 206, 0.35),
+    transparent 200%
+  );
+  filter: blur(20px);
+  animation: poisonFlow 2.8s infinite ease-in-out;
+  z-index: 1;
+}
+
+@keyframes poisonFlow {
+  0%   { transform: scale(0.95); opacity: 0.6; }
+  50%  { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(0.95); opacity: 0.6; }
+}
